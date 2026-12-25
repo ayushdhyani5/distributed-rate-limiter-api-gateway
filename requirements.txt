@@ -1,0 +1,19 @@
+# Web framework and server
+fastapi[standard]
+httpx
+
+# Rate limiting and config
+redis
+pyyaml
+
+# Metrics
+prometheus-client
+
+# Testing
+pytest
+pytest-asyncio
+
+# Version 2 (database)
+sqlalchemy[asyncio]
+asyncpg
+alembic
