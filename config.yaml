@@ -1,0 +1,7 @@
+routes:
+  - prefix: /users
+    upstream: http://localhost:8001
+    timeout_sec: 3
+  - prefix: /orders
+    upstream: http://localhost:8002
+    timeout_sec: 5
