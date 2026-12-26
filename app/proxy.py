@@ -3,7 +3,7 @@ from fastapi import HTTPException, Request, Response
 
 SKIP = {"connection", "keep-alive", "proxy-authenticate", "proxy-authorization",
         "te", "trailer", "transfer-encoding", "upgrade", "host",
-        "content-length"}
+        "content-length", "x-api-key"}
 
 async def forward(request: Request, client: httpx.AsyncClient, routes):
     path = request.url.path

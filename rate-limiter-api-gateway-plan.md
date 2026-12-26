@@ -124,9 +124,9 @@ Finish each step's check before moving on.
 - **Done when:** GET and POST work through the gateway.
 
 ### Step 3: API key authentication
-- [ ] Read `X-API-Key`, hash it and match it to a client.
-- [ ] Return 401 for missing or wrong keys.
-- [ ] Don't log keys or forward them to backends.
+- [x] Read `X-API-Key`, hash it and match it to a client.
+- [x] Return 401 for missing or wrong keys.
+- [x] Don't log keys or forward them to backends.
 - **Done when:** only valid keys reach a service.
 
 ### Step 4: Rate limiting

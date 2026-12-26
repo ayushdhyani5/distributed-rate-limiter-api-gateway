@@ -1,3 +1,13 @@
+clients:
+  - name: demo-free
+    key_hash: "febebc1a5231ad4ef499c130454eae792d647fb73f8430d0ca286ee813f66827"
+    plan: free
+  - name: demo-pro
+    key_hash: "932c4d96fbf708dc20ff24470c3d1d144c63bf401bfcc38304de00e5c9cd7c09"
+    plan: pro
+plans:
+  free: { capacity: 10, refill_per_sec: 1 }
+  pro:  { capacity: 100, refill_per_sec: 20 }
 routes:
   - prefix: /users
     upstream: http://localhost:8001

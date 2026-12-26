@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI, Request
+from app.auth import authenticate
 from app.config import load_config
 from app.proxy import forward
 
@@ -20,4 +21,6 @@ def health():
 
 @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE"])
 async def proxy(request: Request):
+    request.state.client = authenticate(request, config.clients)
     return await forward(request, request.app.state.client, config.routes)
+
