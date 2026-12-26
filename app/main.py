@@ -4,12 +4,14 @@ from fastapi import FastAPI, Request
 from app.auth import authenticate
 from app.config import load_config
 from app.proxy import forward
+from http.cookiejar import CookieJar, DefaultCookiePolicy
 
 config = load_config()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with httpx.AsyncClient() as client:
+    no_cookies = CookieJar(DefaultCookiePolicy(allowed_domains=[]))
+    async with httpx.AsyncClient(cookies=no_cookies) as client:
         app.state.client = client
         yield
 
