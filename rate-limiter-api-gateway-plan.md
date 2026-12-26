@@ -82,45 +82,45 @@ Each client has a bucket that holds up to `capacity` tokens and refills steadily
 Reading and updating the bucket must be one atomic step, or two instances can both spend the last token. A Lua script in Redis does this.
 
 ```lua
--- KEYS[1] = bucket key, ARGV[1] = capacity, ARGV[2] = refill per second
-local cap, rate = tonumber(ARGV[1]), tonumber(ARGV[2])
-local t = redis.call('TIME')
-local now = tonumber(t[1]) + tonumber(t[2]) / 1000000
+-- -- KEYS[1] = bucket key, ARGV[1] = capacity, ARGV[2] = refill per second
+-- local cap, rate = tonumber(ARGV[1]), tonumber(ARGV[2])
+-- local t = redis.call('TIME')
+-- local now = tonumber(t[1]) + tonumber(t[2]) / 1000000
 
-local d = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
-local tokens = tonumber(d[1]) or cap
-local ts = tonumber(d[2]) or now
-tokens = math.min(cap, tokens + math.max(0, now - ts) * rate)
+-- local d = redis.call('HMGET', KEYS[1], 'tokens', 'ts')
+-- local tokens = tonumber(d[1]) or cap
+-- local ts = tonumber(d[2]) or now
+-- tokens = math.min(cap, tokens + math.max(0, now - ts) * rate)
 
-local allowed = 0
-if tokens >= 1 then
-  tokens = tokens - 1
-  allowed = 1
-end
+-- local allowed = 0
+-- if tokens >= 1 then
+--   tokens = tokens - 1
+--   allowed = 1
+-- end
 
-redis.call('HSET', KEYS[1], 'tokens', tokens, 'ts', now)
-redis.call('EXPIRE', KEYS[1], math.ceil(cap / rate) + 1)
+-- redis.call('HSET', KEYS[1], 'tokens', tokens, 'ts', now)
+-- redis.call('EXPIRE', KEYS[1], math.ceil(cap / rate) + 1)
 
-local retry = 0
-if allowed == 0 then retry = math.ceil((1 - tokens) / rate) end
-return {allowed, math.floor(tokens), retry}
-```
+-- local retry = 0
+-- if allowed == 0 then retry = math.ceil((1 - tokens) / rate) end
+-- return {allowed, math.floor(tokens), retry}
+-- ```
 
 ## 6. Build steps
 
 Finish each step's check before moving on.
 
 ### Step 1: Skeleton
-- [ ] Create the repo, virtual environment and folder structure.
-- [ ] Add `GET /health`.
-- [ ] Write the two dummy services.
+- [x] Create the repo, virtual environment and folder structure.
+- [x] Add `GET /health`.
+- [x] Write the two dummy services.
 - **Done when:** all three apps run locally.
 
 ### Step 2: Reverse proxy
-- [ ] Load routes from `config.yaml` and validate them.
-- [ ] Forward method, path, query, headers and body with one shared `AsyncClient`.
-- [ ] Strip hop-by-hop headers such as `Connection` and `Transfer-Encoding`.
-- [ ] Return 404 for unknown routes, 502 if a service is down, 504 on timeout.
+- [x] Load routes from `config.yaml` and validate them.
+- [x] Forward method, path, query, headers and body with one shared `AsyncClient`.
+- [x] Strip hop-by-hop headers such as `Connection` and `Transfer-Encoding`.
+- [x] Return 404 for unknown routes, 502 if a service is down, 504 on timeout.
 - **Done when:** GET and POST work through the gateway.
 
 ### Step 3: API key authentication

@@ -31,7 +31,6 @@ async def forward(request: Request, client: httpx.AsyncClient, routes):
 
     response = Response(upstream.content, status_code=upstream.status_code)
     for k, v in upstream.headers.multi_items():
-        # httpx already decompressed the body, so drop content-encoding
         if k not in SKIP and k != "content-encoding":
             response.headers.append(k, v)
     return response
